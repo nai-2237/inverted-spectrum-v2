@@ -1,10 +1,11 @@
 
 # Inverted Spectrum — Decap CMS
-
 backend:
   name: github
   repo: nai-2237/inverted-spectrum-v2
   branch: main
+  base_url: https://inverted-spectrum-aa.vercel.app
+  auth_endpoint: api/auth
 
 # 上傳圖片的位置
 media_folder: "assets/uploads"
