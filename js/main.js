@@ -56,7 +56,6 @@ function renderCharacter() {
   const art = document.querySelector(".character-art");
   art.style.backgroundImage = `url("${character.image}")`;
 
-  document.getElementById("characterPlaceholder").style.display = "none";
 }
 
 
@@ -252,8 +251,6 @@ if (viewAll) {
     ? `linear-gradient(to top, rgba(30,20,20,.25), transparent), url("${story.image}")`
     : "linear-gradient(145deg, #a48a83, #443735)";
 
-  storyImage.querySelector("span").style.display =
-    story.image ? "none" : "";
 
   storyPagination.innerHTML = "";
 
