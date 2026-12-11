@@ -34,20 +34,83 @@ sections: [
         <span>infp</span>
       </div>
       <div class="profile-info-row">
-        <span>系所</span>
-        <span>音樂系</span>
+        <span>身份</span>
+        <span>特殊之人</span>
       </div>
     </div>
   `
 },
 
+{
+  title: "調研結果",
+  content: `
+    <div class="profile-info-list">
+
+      <div class="profile-info-row">
+        <span>思維邏輯</span>
+        <span>這裡填寫思維邏輯。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>身心狀況</span>
+        <span>這裡填寫身心狀況。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>家世背景</span>
+        <span>這裡填寫家世背景。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>情感機制</span>
+        <span>這裡填寫情感機制。</span>
+      </div>
+
+    </div>
+  `
+},
+
   {
-    title: "行為表現",
-    content: "這裡填寫行為表現。"
-  },
+  title: "行為表現",
+  content: `
+    <div class="profile-info-list">
+
+      <div class="profile-info-row">
+        <span>外顯個性</span>
+        <span>這裡填寫外顯個性。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>外顯行為</span>
+        <span>這裡填寫外顯行為。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>他人印象</span>
+        <span>這裡填寫他人印象。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>內在</span>
+        <span>這裡填寫內在。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>情感需求</span>
+        <span>這裡填寫情感需求。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>情感表達</span>
+        <span>這裡填寫情感表達。</span>
+      </div>
+
+    </div>
+  `
+},
   
 {
-  title: "印象物",
+  title: "印象方案",
   content: `
     <div class="profile-info-list">
       <div class="profile-info-row">
@@ -67,17 +130,13 @@ sections: [
         <span>🐈‍⬛</span>
       </div>
       <div class="profile-info-row">
-        <span>其他</span>
-        <span>可樂、蛋糕、巧克力、糖果、草莓、櫻桃、鋼琴、音樂、黑膠、遊戲、松果球、火、鯨魚、夢、紅白兔子</span>
+        <span>香調</span>
+        <span>覆盆子/玫瑰/白麝香</span>
       </div>
     </div>
   `
 },
 
-  {
-    title: "關係網",
-    content: "這裡填寫人物關係網。"
-  },
   {
     title: "特殊之人",
     content: "對於穆綺來說，艾因於不同世界的同位體皆為「艾因」這個核心所構成，本質上是同根同源，但由於生長在不同的社會，因此形成各異價值觀與個性。但說到底艾因就是艾因，不管到了哪個世界，她依舊可以篤定地認出他，也會下意識地信任與幫助這些同位體們。\n雖說同源，不過唯有現代的艾因才是穆綺名正言順的戀人，其餘同位體更類似朋友之上且帶有複雜情感，憐憫、景仰、共鳴、服從⋯⋯參雜著的其他情感遠遠大於了愛本身。再結合穆綺出生地等因素，她必定會放棄長生，與現代艾因走完一輩子。"
@@ -119,19 +178,83 @@ sections: [
         <span>intp</span>
       </div>
       <div class="profile-info-row">
-        <span>系所</span>
-        <span>電影系</span>
+        <span>身份</span>
+        <span>旅者</span>
       </div>
     </div>
   `
 },
+
+{
+  title: "調研結果",
+  content: `
+    <div class="profile-info-list">
+
+      <div class="profile-info-row">
+        <span>思維邏輯</span>
+        <span>這裡填寫思維邏輯。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>身心狀況</span>
+        <span>這裡填寫身心狀況。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>家世背景</span>
+        <span>這裡填寫家世背景。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>情感機制</span>
+        <span>這裡填寫情感機制。</span>
+      </div>
+
+    </div>
+  `
+},
+
   {
-    title: "行為表現",
-    content: "這裡填寫行為表現。"
-  },
+  title: "行為表現",
+  content: `
+    <div class="profile-info-list">
+
+      <div class="profile-info-row">
+        <span>外顯個性</span>
+        <span>這裡填寫外顯個性。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>外顯行為</span>
+        <span>這裡填寫外顯行為。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>他人印象</span>
+        <span>這裡填寫他人印象。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>內在</span>
+        <span>這裡填寫內在。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>情感需求</span>
+        <span>這裡填寫情感需求。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>情感表達</span>
+        <span>這裡填寫情感表達。</span>
+      </div>
+
+    </div>
+  `
+},
   
 {
-  title: "印象物",
+  title: "印象方案",
   content: `
     <div class="profile-info-list">
       <div class="profile-info-row">
@@ -151,21 +274,57 @@ sections: [
         <span>🦔</span>
       </div>
       <div class="profile-info-row">
-        <span>其他</span>
-        <span>抹茶、咖啡、馬卡龍、冰淇淋、蘸水筆、鉛筆、畫紙、書、可視化、玻璃、泡沫、風、飛鳥、雕像</span>
+        <span>香調</span>
+        <span>佛手柑/洋甘菊/雪松</span>
       </div>
     </div>
   `
 },
 
-  {
-    title: "關係網",
-    content: "這裡填寫人物關係網。"
-  },
   
 {
   title: "旅者設定",
-  content: "這裡填寫旅者設定。"
+  content: `
+    <div class="profile-info-list">
+
+      <div class="profile-info-row">
+        <span>時間相關能力</span>
+        <span>這裡填寫時間相關能力。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>私設</span>
+        <span>這裡填寫私設。</span>
+      </div>
+
+    </div>
+
+    <h4 class="profile-subtitle">旅者能力</h4>
+
+    <div class="profile-info-list">
+
+      <div class="profile-info-row">
+        <span>能力</span>
+        <span>這裡填寫能力。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>能力詳述</span>
+        <span>這裡填寫能力詳述。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>載體</span>
+        <span>這裡填寫載體。</span>
+      </div>
+
+      <div class="profile-info-row">
+        <span>媒介</span>
+        <span>這裡填寫媒介。</span>
+      </div>
+
+    </div>
+  `
 }
 
 ]

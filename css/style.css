@@ -1616,3 +1616,177 @@ body:has(#home) main > section {
   right: 1px;
   transform: rotate(45deg);
 }
+
+/* ========================================
+   首頁各區塊統一高度
+   HOME / CHARACTER / TIMELINE / STORY / OTHER
+   PARO 保持原樣
+======================================== */
+
+:root {
+  --unified-section-height: 110svh;
+}
+
+/* 統一各區塊的最低高度 */
+body:has(#home) #home,
+body:has(#home) #character,
+body:has(#home) #timeline,
+body:has(#home) #story,
+body:has(#home) #other {
+  min-height: var(--unified-section-height);
+  height: auto;
+  box-sizing: border-box;
+}
+
+/* HOME */
+body:has(#home) #home {
+  min-height: var(--unified-section-height);
+}
+
+/* CHARACTER */
+body:has(#home) #character {
+  padding-bottom: 0;
+}
+
+body:has(#home) #character .character-stage {
+  height: var(--unified-section-height);
+  min-height: var(--unified-section-height);
+  flex: none;
+}
+
+/* TIMELINE */
+body:has(#home) #timeline {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 70px;
+}
+
+/* MAIN STORY */
+body:has(#home) #story {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 70px;
+}
+
+body:has(#home) #story .story-showcase {
+  flex: 1;
+}
+
+/* OTHER */
+body:has(#home) #other {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* PARO 不修改 */
+
+/* ========================================
+   HOME 首頁高度調整
+======================================== */
+
+body:has(#home) #home.hero {
+  height: 120svh;
+  min-height: 120svh;
+}
+
+/* 首頁文字稍微往上 */
+body:has(#home) #home .hero-content {
+  bottom: 12%;
+}
+
+
+/* ========================================
+   CHARACTER 人物設定文字位置
+======================================== */
+
+/* 人物名稱、頁數、連結整組上移 */
+body:has(#home) #character .character-info {
+  bottom: 15%;
+  left: 8%;
+}
+
+/* 手機版 */
+@media (max-width: 767px) {
+  body:has(#home) #character .character-info {
+    bottom: 18%;
+  }
+}
+
+/* ========================================
+   PARO — 未開放遮罩
+======================================== */
+
+#paro.paro-section {
+  position: relative;
+  isolation: isolate;
+}
+
+/* 整個 PARO 區域覆蓋 */
+#paro .paro-locked-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(48, 42, 40, 0.48);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+
+  cursor: not-allowed;
+  pointer-events: auto;
+}
+
+/* 禁止底下內容互動 */
+#paro .paro-feature {
+  pointer-events: none;
+}
+
+/* 中央文字 */
+#paro .paro-locked-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  text-align: center;
+  color: #fff;
+}
+
+#paro .paro-locked-content h2 {
+  margin: 0;
+  font-size: clamp(26px, 4vw, 42px);
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+
+#paro .paro-locked-content p {
+  margin: 0;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  opacity: 0.8;
+}
+
+/* HOME 首頁背景圖片 */
+#home .hero-art {
+  background-image:
+    linear-gradient(
+      to bottom,
+      transparent 30%,
+      rgba(30, 22, 21, 0.85) 100%
+    ),
+    url("../assets/images/home.jpg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* PARO 整體高度調整 */
+#paro.paro-section {
+  height: 120svh;
+  min-height: 120svh;
+}
