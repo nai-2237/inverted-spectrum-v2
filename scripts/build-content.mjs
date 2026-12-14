@@ -69,3 +69,26 @@ const legacyGallery = readJSON('data/legacy-daily-gallery.json');
 const galleryIds = new Set(cmsGallery.map(g => g.id));
 fs.writeFileSync(path.join(root, 'data/daily-gallery.json'), JSON.stringify([...legacyGallery.filter(g => !galleryIds.has(g.id)), ...cmsGallery], null, 2) + '\n');
 console.log(`CMS build: ${cmsArticles.length} articles, ${cmsGallery.length} gallery entries`);
+
+const auArticles = [];
+for (const [folder, category] of [['content/au/excerpts', 'excerpt'], ['content/au/after-stories', 'after']]) {
+  for (const file of listFiles(folder)) {
+    if (!file.endsWith('.md')) continue;
+    const { data, content } = matter(fs.readFileSync(file, 'utf8'));
+    const id = `${category}-${path.basename(file, '.md')}`;
+    auArticles.push({ id, category, world: 'au', title: data.title || '',
+      summary: data.description || '', date: normalizeDate(data.date), order: data.order ?? 999999,
+      published: data.published === true, content: textBlocks(content) });
+  }
+}
+fs.writeFileSync(path.join(root, 'data/au-articles.json'), JSON.stringify(auArticles.filter(a => a.published), null, 2) + '\n');
+const auGallery = [];
+for (const file of listFiles('content/au/daily-life')) {
+  if (!file.endsWith('.json')) continue;
+  const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const images = Array.isArray(data.images) ? data.images.map(v => validImage(typeof v === 'string' ? v : v?.image)).filter(Boolean) : [];
+  auGallery.push({ id: `daily-${path.basename(file, '.json')}`, world: 'au', title: data.title || '',
+    date: normalizeDate(data.date), description: data.description || '', published: data.published === true, images });
+}
+fs.writeFileSync(path.join(root, 'data/au-daily-gallery.json'), JSON.stringify(auGallery.filter(g => g.published), null, 2) + '\n');
+console.log(`AU build: ${auArticles.length} articles, ${auGallery.length} gallery entries`);

@@ -99,3 +99,57 @@ collections:
           name: "image"
           widget: "image"
       - { label: "公開顯示", name: "published", widget: "boolean", default: true }
+
+  # AU collections
+
+  # 正片截取
+  - name: "au_excerpts"
+    label: "AU — 正片截取"
+    folder: "content/au/excerpts"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "標題", name: "title", widget: "string" }
+      - { label: "章節排序", name: "order", widget: "number", value_type: "int", default: 1, min: 1 }
+      - { label: "日期", name: "date", widget: "datetime", required: false }
+      - { label: "簡介", name: "description", widget: "text", required: false }
+      - { label: "正文", name: "body", widget: "markdown" }
+      - { label: "公開顯示", name: "published", widget: "boolean", default: true }
+
+  # 後日談
+  - name: "au_after_stories"
+    label: "AU — 後日談"
+    folder: "content/au/after-stories"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "標題", name: "title", widget: "string" }
+      - { label: "日期", name: "date", widget: "datetime", required: false }
+      - { label: "簡介", name: "description", widget: "text", required: false }
+      - { label: "正文", name: "body", widget: "markdown" }
+      - { label: "公開顯示", name: "published", widget: "boolean", default: true }
+
+  # 日常相簿
+  - name: "au_daily_life"
+    label: "AU — 日常相簿"
+    folder: "content/au/daily-life"
+    create: true
+    slug: "{{slug}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "標題", name: "title", widget: "string", required: false }
+      - { label: "日期", name: "date", widget: "datetime", required: false }
+      - { label: "說明", name: "description", widget: "text", required: false }
+      - label: "圖片"
+        name: "images"
+        widget: "list"
+        field:
+          label: "圖片"
+          name: "image"
+          widget: "image"
+      - { label: "公開顯示", name: "published", widget: "boolean", default: true }
