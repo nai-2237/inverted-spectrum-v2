@@ -1,3 +1,4 @@
+// Support Unicode image filenames
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
