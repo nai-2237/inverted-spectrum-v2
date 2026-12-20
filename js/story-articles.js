@@ -78,7 +78,7 @@
     const content = $('readingContent');
     for (const block of article.content || []) {
       if (block.type === 'text' && typeof block.text === 'string') content.append(node('p', '', block.text));
-      if (block.type === 'image' && typeof block.src === 'string' && /^\.\/assets\/(?:images|uploads)\/[\w./-]+$/.test(block.src) && !block.src.includes('..')) {
+      if (block.type === 'image' && typeof block.src === 'string' && /^\.\/assets\/(?:images|uploads)\/[\p{L}\p{M}\p{N}_./ ()-]+$/u.test(block.src) && !block.src.includes('..')) {
         const figure = node('figure');
         const img = node('img');
         img.src = block.src;
