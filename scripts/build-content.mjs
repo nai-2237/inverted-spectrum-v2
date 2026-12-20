@@ -11,9 +11,15 @@ const listFiles = folder => {
 };
 const validImage = value => {
   if (typeof value !== 'string') return null;
+
   let s = value.trim().replace(/^\//, './');
+
   if (s.startsWith('assets/')) s = './' + s;
-  return /^\.\/assets\/(?:images|uploads)\/[\w./-]+$/.test(s) && !s.includes('..') ? s : null;
+
+  return /^\.\/assets\/(?:images|uploads)\/[\p{L}\p{M}\p{N}_./ ()-]+$/u.test(s)
+    && !s.includes('..')
+    ? s
+    : null;
 };
 const normalizeDate = value => {
   if (!value) return '';
