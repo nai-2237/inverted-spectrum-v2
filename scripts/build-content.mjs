@@ -28,24 +28,70 @@ const normalizeDate = value => {
 };
 const textBlocks = markdown => {
   const blocks = [];
+
+  const addText = value => {
+    const text = String(value || '').replace(/\r/g, '').trim();
+
+    if (text) {
+      blocks.push({ type: 'text', text });
+    }
+  };
+
+  const addImage = token => {
+    let href = token.href || '';
+
+    try {
+      href = decodeURIComponent(href);
+    } catch {}
+
+    const src = validImage(href);
+
+    if (src) {
+      blocks.push({
+        type: 'image',
+        src,
+        alt: token.text || '',
+        caption: token.title || ''
+      });
+    }
+  };
+
   for (const token of lexer(markdown)) {
     if (token.type === 'space') continue;
-    if (token.type === 'paragraph' || token.type === 'text') {
-      const raw = token.text || '';
-      const imageOnly = /^!\[([^\]]*)\]\(([^\s)]+)(?:\s+"[^"]*")?\)$/.exec(raw.trim());
-      if (imageOnly) {
-        const src = validImage(imageOnly[2]);
-        if (src) blocks.push({ type: 'image', src, alt: imageOnly[1] });
-      } else {
-        // Existing reader renders plain-text paragraphs, not Markdown HTML.
-        blocks.push({ type: 'text', text: raw.replace(/\r/g, '') });
+
+    if (
+      token.type === 'paragraph' ||
+      token.type === 'text'
+    ) {
+      let buffer = '';
+
+      for (const part of token.tokens || []) {
+        if (part.type === 'image') {
+          addText(buffer);
+          buffer = '';
+          addImage(part);
+        } else {
+          buffer += part.raw || part.text || '';
+        }
       }
-    } else if (token.type === 'heading' || token.type === 'blockquote' || token.type === 'code') {
-      blocks.push({ type: 'text', text: token.text || '' });
+
+      addText(token.tokens?.length ? buffer : token.text);
+
+    } else if (token.type === 'image') {
+      addImage(token);
+
+    } else if ([
+      'heading',
+      'blockquote',
+      'code'
+    ].includes(token.type)) {
+      addText(token.text);
+
     } else if (token.type === 'list') {
-      blocks.push({ type: 'text', text: token.items.map(i => i.text).join('\n') });
+      addText(token.items.map(i => i.text).join('\n'));
     }
   }
+
   return blocks;
 };
 const cmsArticles = [];
