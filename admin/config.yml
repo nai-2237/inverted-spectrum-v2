@@ -68,6 +68,31 @@ collections:
       - { label: "正文", name: "body", widget: "markdown" }
       - { label: "公開顯示", name: "published", widget: "boolean", default: true }
 
+  # 劇情 Repo
+  - name: "story_repo"
+    label: "劇情 Repo"
+    folder: "content/story-repo"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "標題", name: "title", widget: "string" }
+      - label: "世界線"
+        name: "world"
+        widget: "select"
+        options:
+          - { label: "現代", value: "modern" }
+          - { label: "葉塞大陸", value: "yese" }
+          - { label: "樂園", value: "paradise" }
+          - { label: "靈界", value: "spirit" }
+          - { label: "霧隱都市", value: "mist" }
+          - { label: "神棄之地", value: "godforsaken" }
+          - { label: "千之帝國", value: "empire" }
+      - { label: "日期", name: "date", widget: "datetime", required: false }
+      - { label: "簡介", name: "description", widget: "text", required: false }
+      - { label: "正文", name: "body", widget: "markdown" }
+      - { label: "公開顯示", name: "published", widget: "boolean", default: true }
   # 日常相簿
   - name: "daily_life"
     label: "日常相簿"
