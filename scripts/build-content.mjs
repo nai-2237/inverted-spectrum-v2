@@ -95,7 +95,11 @@ const textBlocks = markdown => {
   return blocks;
 };
 const cmsArticles = [];
-for (const [folder, category] of [['content/excerpts', 'excerpt'], ['content/after-stories', 'after']]) {
+for (const [folder, category] of [
+  ['content/excerpts', 'excerpt'],
+  ['content/after-stories', 'after'],
+  ['content/story-repo', 'repo']
+]) {
   for (const file of listFiles(folder)) {
     if (!file.endsWith('.md')) continue;
     const { data, content } = matter(fs.readFileSync(file, 'utf8'));
